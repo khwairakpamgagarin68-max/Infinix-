@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "A user chat conversation session containing title, serialized messages JSON payload, and server timestamps.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the authenticated owner of this chat session."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short descriptive title of the conversation."
+        },
+        "messagesJson": {
+          "type": "string",
+          "description": "JSON-encoded list of messages in the conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the chat was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the chat was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "messagesJson", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/chats/{chatId}": {
+      "schema": {
+        "$ref": "#/entities/ChatSession"
+      },
+      "description": "Per-user chat sessions scoped under the authenticated user's UID."
+    }
+  }
+}

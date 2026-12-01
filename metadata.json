@@ -1,0 +1,6 @@
+{
+  "name": "Infinix AI",
+  "description": "Minimalist multimodal AI assistant with chat history, vision, document analysis, voice mode, image generation, and real-time search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
